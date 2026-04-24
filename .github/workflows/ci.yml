@@ -88,7 +88,7 @@ jobs:
         run: |
           set -euxo pipefail
           git clone --depth 1 --branch "${{ inputs.mcpelauncher_ref || github.ref_name }}" \
-            https://github.com/minecraft-linux/mcpelauncher-gdk.git \
+            "https://github.com/${{ github.repository }}.git" \
             "$WORKROOT/src/mcpelauncher-gdk"
 
       - name: Build (autotools style)
