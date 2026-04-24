@@ -218,6 +218,17 @@ HRESULT WINAPI QueryApiImpl( const GUID *runtimeClassId, REFIID interfaceId, voi
     {
         return x_game_invite_impl->lpVtbl->QueryInterface( x_game_invite_impl, interfaceId, out );
     }
+
+    if ( func )
+    {
+        HRESULT hr = func( runtimeClassId, interfaceId, out );
+        if ( SUCCEEDED( hr ) )
+        {
+            TRACE( "%s handled by xgameruntime.dll.threading.\n", debugstr_guid( runtimeClassId ) );
+            return hr;
+        }
+        TRACE( "%s was not handled by xgameruntime.dll.threading: %#lx.\n", debugstr_guid( runtimeClassId ), hr );
+    }
     
     FIXME( "%s not implemented, returning E_NOINTERFACE.\n", debugstr_guid( runtimeClassId ) );
     return E_NOTIMPL;
