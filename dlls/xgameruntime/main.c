@@ -210,6 +210,14 @@ HRESULT WINAPI QueryApiImpl( const GUID *runtimeClassId, REFIID interfaceId, voi
     {
         return IXNetworkingImpl_QueryInterface( x_networking_impl, interfaceId, out );
     }
+    else if ( IsEqualGUID( runtimeClassId, &CLSID_XGameProtocolImpl ) )
+    {
+        return x_game_protocol_impl->lpVtbl->QueryInterface( x_game_protocol_impl, interfaceId, out );
+    }
+    else if ( IsEqualGUID( runtimeClassId, &CLSID_XGameInviteImpl ) )
+    {
+        return x_game_invite_impl->lpVtbl->QueryInterface( x_game_invite_impl, interfaceId, out );
+    }
     
     FIXME( "%s not implemented, returning E_NOINTERFACE.\n", debugstr_guid( runtimeClassId ) );
     return E_NOTIMPL;
@@ -226,4 +234,3 @@ HRESULT WINAPI XErrorReport( HRESULT status, LPCSTR message )
     TRACE("stub!\n");
     return E_NOTIMPL;
 }
-

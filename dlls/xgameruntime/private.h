@@ -33,6 +33,7 @@
 #include <unknwn.h>
 #include "provider.h"
 #include "wine/debug.h"
+#include "GDKComponent/System/XGameEvents.h"
 #include "xthread.h"
 #include "xnetwork.h"
 

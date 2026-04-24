@@ -8,6 +8,7 @@ SOURCES = \
 	GDKComponent/InitInternalGDKC.c \
 	\
 	GDKComponent/System/XSystem.c \
+	GDKComponent/System/XGameEvents.c \
 	GDKComponent/System/XThreading.c \
 	GDKComponent/System/Threading/XTaskQueue.c \
 	GDKComponent/System/Threading/XAsync.c \
@@ -18,4 +19,3 @@ SOURCES = \
 	GDKComponent/System/XGameRuntimeFeature.c \
 	GDKComponent/System/Networking/HTTPClient.c \
 	GDKComponent/System/Networking/XNetworking.c
-

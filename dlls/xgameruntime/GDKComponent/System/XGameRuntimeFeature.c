@@ -65,8 +65,14 @@ static ULONG WINAPI x_game_runtime_feature_Release( IXGameRuntimeFeatureImpl *if
 
 static BOOLEAN WINAPI x_game_runtime_feature_XGameRuntimeIsFeatureAvailable( IXGameRuntimeFeatureImpl *iface, XGameRuntimeFeature feature )
 {
-    // Always assume the feature is available, regardless of what game it is, for compatibility reasons.
     TRACE( "iface %p feature %d.\n", iface, feature );
+
+    if (feature == XSpeechSynthesizer)
+    {
+        FIXME( "XSpeechSynthesizer is not implemented, reporting unavailable.\n" );
+        return FALSE;
+    }
+
     return TRUE;
 }
 
