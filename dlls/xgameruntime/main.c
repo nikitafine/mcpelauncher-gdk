@@ -125,13 +125,25 @@ typedef HRESULT (WINAPI *InitializeApiImplEx2_ext)( ULONG gdkVer, ULONG gsVer, C
 
 HRESULT WINAPI InitializeApiImplEx2( ULONG gdkVer, ULONG gsVer, CHAR mode, INITIALIZE_OPTIONS *options )
 {
+    InitializeApiImplEx2_ext func = (InitializeApiImplEx2_ext)GetProcAddress( xgameruntime_threading, "InitializeApiImplEx2" );
+    HRESULT hr;
+
     //  Initialization can be done however we want on our side.
     // You can choose to return `S_OK` once the full SDK is implemented.
     //
     //  There's no documented information about what `INITIALIZE_OPTIONS` is,
     // and xgameruntime.lib never utilizes this argument anyway.
     TRACE("gdkVer %ld, gsVer %ld, mode %d, options %p stub!\n", gdkVer, gsVer, mode, options);
-    return GDKC_InitAPI( gdkVer, gsVer, mode, options );
+    hr = GDKC_InitAPI( gdkVer, gsVer, mode, options );
+
+    if ( func )
+    {
+        HRESULT native_hr = func( gdkVer, gsVer, mode, options );
+        if ( FAILED( native_hr ) )
+            TRACE( "xgameruntime.dll.threading InitializeApiImplEx2 returned %#lx.\n", native_hr );
+    }
+
+    return hr;
 }
 
 HRESULT WINAPI InitializeApiImplEx( ULONG gdkVer, ULONG gsVer, CHAR mode )
